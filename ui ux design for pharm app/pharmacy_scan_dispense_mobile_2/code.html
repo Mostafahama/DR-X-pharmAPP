@@ -1,0 +1,270 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Clinical Pharmacy - Scan &amp; Dispense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae1ff",
+                        "on-tertiary-container": "#e1ffec",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#008259",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#424656",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#0066ff",
+                        "tertiary": "#006645",
+                        "on-background": "#191c1e",
+                        "outline": "#727687",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#d5e3fc",
+                        "outline-variant": "#c2c6d8",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-container": "#f8f7ff",
+                        "inverse-primary": "#b3c5ff",
+                        "on-primary-fixed": "#001849",
+                        "surface-tint": "#0054d6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#002113",
+                        "secondary-container": "#d5e3fc",
+                        "error": "#ba1a1a",
+                        "secondary": "#515f74",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#0050cb",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-container": "#57657a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 16px 32px rgba(25,28,30,0.04);
+        }
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0066ff, transparent);
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            animation: scan 3s infinite ease-in-out;
+        }
+        @keyframes scan {
+            0% { top: 10%; opacity: 0; }
+            50% { top: 50%; opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_16px_32px_rgba(25,28,30,0.04)]">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<h1 class="text-xl font-bold text-blue-700 dark:text-blue-400">Clinical Pharmacy</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-primary-fixed">person</span>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- NavigationDrawer (Hidden on mobile for the scan-specific view as requested, but logic applied) -->
+<aside class="hidden md:flex flex-col p-6 gap-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl h-full w-80 rounded-r-2xl border-r border-white/20 shadow-2xl sticky top-16">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a female doctor in medical attire with a clean clinical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk_g2GzhSO4pcrbT3JVi1biwHegCrR2yLeoFta6Ey2wmkm7ooC6Hn2gguLHrN_Y8y66CGUpYPsbS7KthGX_uUOQ1N1tSDKmlBwaVoQhZ7Q3idNKKrzlTR0typelrfvC4Fe-a8NgskVkuBB01odNBBp2oxfc3S6_n7ZskiB7utdmPMwcEoNk2ze9lDvpy301llmFkr9I6keqAcXBIti3jMj3Ygt_9bXphYeTNT6KA7PGd6696DxL3WuKUqTvNkxxr-MHYb4GkS2Lkx1">
+</div>
+<div>
+<h3 class="text-sm font-bold text-on-surface">Dr. Sarah Chen</h3>
+<p class="text-xs text-secondary">Lead Pharmacist</p>
+<span class="text-[10px] text-primary uppercase font-bold tracking-widest mt-1 block">Shift: Day</span>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold rounded-lg" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="font-medium text-sm">Requests</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 transition-colors" href="#">
+<span class="material-symbols-outlined">barcode_scanner</span>
+<span class="font-medium text-sm">Scan &amp; Dispense</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 transition-colors" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-medium text-sm">Log</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 transition-colors" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-medium text-sm">Chat</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-error" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 md:p-8 max-w-4xl mx-auto pb-32"><!-- Pending Requests Header -->
+<section class="mb-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold text-on-surface">Pending Requests</h2>
+<button class="p-2 rounded-full bg-surface-container-low text-secondary">
+<span class="material-symbols-outlined text-xl">filter_list</span>
+</button>
+</div>
+<div class="relative mb-6">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-2xl pl-12 pr-4 py-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search by patient name or ID..." type="text">
+</div>
+</section>
+<!-- Request Lists -->
+<section class="space-y-4">
+<div class="liquid-glass p-5 rounded-3xl border border-white/50 relative hover:border-primary/30 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">priority_high</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Jonathan Miller</h3>
+<p class="text-xs text-secondary">ID: #PX-882910</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-md bg-error text-white text-[10px] font-bold">URGENT</span>
+</div>
+<div class="flex justify-between items-center text-xs text-secondary">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>2 mins ago</span>
+</div>
+<div class="flex items-center gap-1 font-semibold text-primary">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-3xl border border-white/60 shadow-sm relative hover:border-primary/30 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600">person</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Amira Haddad</h3>
+<p class="text-xs text-secondary">ID: #PX-991204</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-md bg-surface-container-high text-secondary text-[10px] font-bold">NEW</span>
+</div>
+<div class="flex justify-between items-center text-xs text-secondary">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>15 mins ago</span>
+</div>
+<div class="flex items-center gap-1 font-semibold text-primary">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-3xl border border-white/60 shadow-sm relative hover:border-primary/30 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600">person</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Marcus Thorne</h3>
+<p class="text-xs text-secondary">ID: #PX-772391</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-md bg-surface-container-high text-secondary text-[10px] font-bold">NEW</span>
+</div>
+<div class="flex justify-between items-center text-xs text-secondary">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>45 mins ago</span>
+</div>
+<div class="flex items-center gap-1 font-semibold text-primary">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-3xl border border-white/60 shadow-sm relative hover:border-primary/30 transition-colors cursor-pointer"><div class="flex justify-between items-start mb-4"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center"><span class="material-symbols-outlined text-blue-600">person</span></div><div><h3 class="font-bold text-on-surface">Elena Rodriguez</h3><p class="text-xs text-secondary">ID: #PX-554210</p></div></div><span class="px-2 py-1 rounded-md bg-surface-container-high text-secondary text-[10px] font-bold">NEW</span></div><div class="flex justify-between items-center text-xs text-secondary"><div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span><span>1 hour ago</span></div><div class="flex items-center gap-1 font-semibold text-primary"><span>View Details</span><span class="material-symbols-outlined text-sm">chevron_right</span></div></div></div><div class="bg-surface-container-lowest p-5 rounded-3xl border border-white/60 shadow-sm relative hover:border-primary/30 transition-colors cursor-pointer"><div class="flex justify-between items-start mb-4"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center"><span class="material-symbols-outlined text-blue-600">person</span></div><div><h3 class="font-bold text-on-surface">Samuel Jackson</h3><p class="text-xs text-secondary">ID: #PX-112345</p></div></div><span class="px-2 py-1 rounded-md bg-surface-container-high text-secondary text-[10px] font-bold">NEW</span></div><div class="flex justify-between items-center text-xs text-secondary"><div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span><span>2 hours ago</span></div><div class="flex items-center gap-1 font-semibold text-primary"><span>View Details</span><span class="material-symbols-outlined text-sm">chevron_right</span></div></div></div><div class="bg-surface-container-lowest p-5 rounded-3xl border border-white/60 shadow-sm relative hover:border-primary/30 transition-colors cursor-pointer"><div class="flex justify-between items-start mb-4"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center"><span class="material-symbols-outlined text-blue-600">person</span></div><div><h3 class="font-bold text-on-surface">Olivia Chen</h3><p class="text-xs text-secondary">ID: #PX-667890</p></div></div><span class="px-2 py-1 rounded-md bg-surface-container-high text-secondary text-[10px] font-bold">NEW</span></div><div class="flex justify-between items-center text-xs text-secondary"><div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span><span>3 hours ago</span></div><div class="flex items-center gap-1 font-semibold text-primary"><span>View Details</span><span class="material-symbols-outlined text-sm">chevron_right</span></div></div></div><div class="bg-surface-container-lowest p-5 rounded-3xl border border-white/60 shadow-sm relative hover:border-primary/30 transition-colors cursor-pointer"><div class="flex justify-between items-start mb-4"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center"><span class="material-symbols-outlined text-blue-600">person</span></div><div><h3 class="font-bold text-on-surface">David Kim</h3><p class="text-xs text-secondary">ID: #PX-443219</p></div></div><span class="px-2 py-1 rounded-md bg-surface-container-high text-secondary text-[10px] font-bold">NEW</span></div><div class="flex justify-between items-center text-xs text-secondary"><div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span><span>4 hours ago</span></div><div class="flex items-center gap-1 font-semibold text-primary"><span>View Details</span><span class="material-symbols-outlined text-sm">chevron_right</span></div></div></div></section></main>
+</div>
+<!-- Sticky Bottom Action (Floating Style) -->
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-t-2xl shadow-[0_-8px_24px_rgba(25,28,30,0.04)]">
+<div class="flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 transition-transform scale-110">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">Requests</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">Activity</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 transition-transform">
+<span class="material-symbols-outlined">barcode_scanner</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">Dispense</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70"><span class="material-symbols-outlined">chat</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">Chat</span></div>
+</nav>
+</body></html>

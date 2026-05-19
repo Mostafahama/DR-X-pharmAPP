@@ -1,0 +1,324 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Clinical Pharmacy - Scan &amp; Dispense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae1ff",
+                        "on-tertiary-container": "#e1ffec",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#008259",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#424656",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#0066ff",
+                        "tertiary": "#006645",
+                        "on-background": "#191c1e",
+                        "outline": "#727687",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#d5e3fc",
+                        "outline-variant": "#c2c6d8",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-container": "#f8f7ff",
+                        "inverse-primary": "#b3c5ff",
+                        "on-primary-fixed": "#001849",
+                        "surface-tint": "#0054d6",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#002113",
+                        "secondary-container": "#d5e3fc",
+                        "error": "#ba1a1a",
+                        "secondary": "#515f74",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#0050cb",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-container": "#57657a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 16px 32px rgba(25,28,30,0.04);
+        }
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0066ff, transparent);
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            animation: scan 3s infinite ease-in-out;
+        }
+        @keyframes scan {
+            0% { top: 10%; opacity: 0; }
+            50% { top: 50%; opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_16px_32px_rgba(25,28,30,0.04)]">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<h1 class="text-xl font-bold text-blue-700 dark:text-blue-400">Clinical Pharmacy</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-primary-fixed">person</span>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- NavigationDrawer -->
+<aside class="hidden md:flex flex-col p-6 gap-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl h-full w-80 rounded-r-2xl border-r border-white/20 shadow-2xl sticky top-16">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a female doctor in medical attire with a clean clinical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk_g2GzhSO4pcrbT3JVi1biwHegCrR2yLeoFta6Ey2wmkm7ooC6Hn2gguLHrN_Y8y66CGUpYPsbS7KthGX_uUOQ1N1tSDKmlBwaVoQhZ7Q3idNKKrzlTR0typelrfvC4Fe-a8NgskVkuBB01odNBBp2oxfc3S6_n7ZskiB7utdmPMwcEoNk2ze9lDvpy301llmFkr9I6keqAcXBIti3jMj3Ygt_9bXphYeTNT6KA7PGd6696DxL3WuKUqTvNkxxr-MHYb4GkS2Lkx1">
+</div>
+<div>
+<h3 class="text-sm font-bold text-on-surface">Dr. Sarah Chen</h3>
+<p class="text-xs text-secondary">Lead Pharmacist</p>
+<span class="text-[10px] text-primary uppercase font-bold tracking-widest mt-1 block">Shift: Day</span>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 transition-colors" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="font-medium text-sm">Requests</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold rounded-lg" href="#">
+<span class="material-symbols-outlined">barcode_scanner</span>
+<span class="font-medium text-sm">Scan &amp; Dispense</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 transition-colors" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-medium text-sm">Log</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 transition-colors" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-medium text-sm">Chat</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-error" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 md:p-8 max-w-4xl mx-auto pb-52">
+<!-- Accepted Requests Selector -->
+<section class="mb-6">
+<label class="text-[10px] uppercase font-bold tracking-widest text-secondary mb-2 block">Accepted Prescriptions</label>
+<div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-primary-container text-white text-sm font-semibold flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                        Jonathan Miller
+                    </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full liquid-glass text-secondary text-sm font-medium border border-outline-variant/30">
+                        Amira Haddad
+                    </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full liquid-glass text-secondary text-sm font-medium border border-outline-variant/30">
+                        Marcus Thorne
+                    </button>
+</div>
+</section>
+<!-- QR Scanner Section -->
+<section class="mb-8">
+<div class="relative w-full aspect-square md:aspect-video rounded-3xl overflow-hidden liquid-glass border border-white/40 shadow-2xl">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="blurred medical laboratory environment with clean white surfaces and blue diagnostic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBECx39YtpEGZc69I9MxUFQi3Aj023Tm5PNM2SUkzSM9xXx0R4pfOho8kPHiAbKqAHsuSBW95Zg2GTryKZ7HehoNujg75O4kCX8W5LQbFRccvXkT45Usqamb7jedh8XYL9y1RTxloPIJH6nK7nLKDpoNQKxVJBnUA8inY85yn_KiQWtVQQ9lXw_h9O6-ZOeUdxkUY6vJzGhCXbKb9O8fpCq1yRM0drhq1xTfYNrZxQJ7aei5qfmJqzQ-Ha7faPXQGx_5eSDDtthkKEn">
+</div>
+<!-- Scanner Overlays -->
+<div class="absolute inset-0 bg-primary/5 backdrop-blur-[2px] flex items-center justify-center">
+<div class="w-64 h-64 border-2 border-white/60 rounded-3xl relative">
+<div class="absolute -top-1 -left-1 w-8 h-8 border-t-4 border-l-4 border-primary-container rounded-tl-lg"></div>
+<div class="absolute -top-1 -right-1 w-8 h-8 border-t-4 border-r-4 border-primary-container rounded-tr-lg"></div>
+<div class="absolute -bottom-1 -left-1 w-8 h-8 border-b-4 border-l-4 border-primary-container rounded-bl-lg"></div>
+<div class="absolute -bottom-1 -right-1 w-8 h-8 border-b-4 border-r-4 border-primary-container rounded-br-lg"></div>
+<div class="scanning-line"></div>
+</div>
+</div>
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">videocam</span>
+<span class="text-white text-xs font-medium">Scanner Active</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-4">
+<div class="flex-1 h-[1px] bg-outline-variant/30"></div>
+<span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Manual Entry</span>
+<div class="flex-1 h-[1px] bg-outline-variant/30"></div>
+</div>
+<div class="mt-4 flex gap-2">
+<input class="flex-1 bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400" placeholder="Enter prescription code..." type="text">
+<button class="bg-primary-container text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg shadow-primary/20">Submit</button>
+</div>
+</section>
+<!-- Prescription Card (Appears after scan) -->
+<section class="space-y-4">
+<div class="liquid-glass p-6 rounded-3xl border border-white/50 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold uppercase tracking-widest">Validated</span>
+</div>
+<div class="flex items-start gap-4 mb-6">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">patient_list</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-on-surface">Jonathan Miller</h2>
+<p class="text-sm text-secondary">ID: #PX-882910</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/30">
+<div>
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-1">Prescribing Doctor</p>
+<p class="text-sm font-semibold">Dr. Elena Rodriguez</p>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-1">Issue Date</p>
+<p class="text-sm font-semibold">Oct 24, 2023</p>
+</div>
+</div>
+</div>
+<!-- Medications Table Section -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm border border-white/60 overflow-hidden">
+<h3 class="text-sm font-bold text-on-surface mb-6">Medications to Dispense</h3>
+<div class="overflow-x-auto -mx-2">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-container-high">
+<th class="pb-3 px-2 text-[10px] uppercase font-bold tracking-widest text-slate-400">Full</th>
+<th class="pb-3 px-2 text-[10px] uppercase font-bold tracking-widest text-slate-400">Medicine</th>
+<th class="pb-3 px-2 text-[10px] uppercase font-bold tracking-widest text-slate-400">Partial Qty</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/50">
+<!-- Amoxicillin -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="py-4 px-2">
+<input checked="" class="w-6 h-6 rounded-lg border-2 border-primary-container text-primary-container focus:ring-primary/20 transition-all cursor-pointer" type="checkbox">
+</td>
+<td class="py-4 px-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Amoxicillin 500mg</span>
+<span class="text-[10px] text-secondary">Qty: 21 Capsules</span>
+</div>
+</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-2">
+<input class="w-16 bg-surface-container-low border-none rounded-lg px-2 py-1.5 text-xs font-bold focus:ring-2 focus:ring-primary/20 text-center" placeholder="0" type="number" value="21">
+<span class="text-[10px] font-bold text-slate-400">PCS</span>
+</div>
+</td>
+</tr>
+<!-- Paracetamol -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="py-4 px-2">
+<input class="w-6 h-6 rounded-lg border-2 border-outline-variant text-primary-container focus:ring-primary/20 transition-all cursor-pointer" type="checkbox">
+</td>
+<td class="py-4 px-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Paracetamol 650mg</span>
+<span class="text-[10px] text-secondary">Qty: 30 Tablets</span>
+</div>
+</td>
+<td class="py-4 px-2">
+<div class="flex items-center gap-2">
+<input class="w-16 bg-surface-container-low border-none rounded-lg px-2 py-1.5 text-xs font-bold focus:ring-2 focus:ring-primary/20 text-center" placeholder="0" type="number" value="30">
+<span class="text-[10px] font-bold text-slate-400">PCS</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-4 p-3 rounded-xl bg-primary/5 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<p class="text-[11px] font-medium text-slate-600">Select 'Full' to dispense prescribed amount, or enter 'Partial' quantity manually.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Sticky Bottom Action (Floating Style) -->
+<div class="fixed bottom-0 left-0 w-full z-40 px-4 md:px-0 md:pb-12 pointer-events-none pb-28">
+<div class="max-w-md mx-auto pointer-events-auto">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-3xl font-extrabold text-base tracking-tight shadow-[0_24px_48px_rgba(0,80,203,0.3)] active:scale-95 transition-transform flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">verified_user</span>
+                Confirm Dispense
+            </button>
+</div>
+</div>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-t-2xl shadow-[0_-8px_24px_rgba(25,28,30,0.04)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">REQUESTS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">Activity</span>
+</div>
+<div class="flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">barcode_scanner</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">Dispense</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-[10px] uppercase font-bold tracking-widest mt-1">Chat</span>
+</div>
+</nav>
+</body></html>

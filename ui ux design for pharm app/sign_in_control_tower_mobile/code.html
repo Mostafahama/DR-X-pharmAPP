@@ -1,0 +1,179 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Dr. Series - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "outline": "#727687",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#0050cb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-primary-fixed": "#001849",
+                        "tertiary": "#006645",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d5e3fc",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b3c5ff",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#008259",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-secondary-container": "#57657a",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "secondary": "#515f74",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-surface-variant": "#424656",
+                        "surface-container": "#eceef0",
+                        "surface-tint": "#0054d6",
+                        "on-tertiary-container": "#e1ffec",
+                        "on-primary-container": "#f8f7ff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae1ff",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d5e3fc",
+                        "primary-container": "#0066ff",
+                        "outline-variant": "#c2c6d8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-refraction {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 4px 32px rgba(0, 84, 214, 0.06);
+        }
+        .liquid-gradient {
+            background: linear-gradient(135deg, #0050cb 0%, #0066ff 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed overflow-hidden h-screen w-screen flex flex-col">
+<!-- TopAppBar Segment -->
+<header class="bg-white/60 backdrop-blur-xl border-b border-white/20 shadow-[0_4px_32px_rgba(0,84,214,0.06)] flex justify-between items-center px-6 py-4 w-full docked full-width top-0 sticky z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-700 font-variation-settings: 'FILL' 1;" data-icon="clinical_notes">clinical_notes</span>
+<h1 class="font-inter tracking-tight font-bold uppercase text-xs text-blue-700">DR. SERIES</h1>
+</div>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-slate-500 text-lg" data-icon="help_outline">help_outline</span>
+</div>
+</header>
+<main class="flex-grow flex flex-col relative px-6 pt-8 pb-12 overflow-y-auto">
+<!-- Abstract Background Glow -->
+<div class="absolute top-[-10%] right-[-20%] w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute bottom-[5%] left-[-20%] w-80 h-80 bg-tertiary-fixed-dim/5 rounded-full blur-[80px] pointer-events-none"></div>
+<!-- Hero Section -->
+<div class="relative z-10 mb-10">
+<h2 class="text-3xl font-display font-extrabold tracking-tight text-on-surface mb-2">Welcome Back, Doctor</h2>
+<p class="text-on-surface-variant font-medium text-sm">Secure biometric verification required for access to the clinical portal.</p>
+</div>
+<!-- Login Form Card -->
+<div class="glass-refraction rounded-3xl p-6 relative z-10 mb-8">
+<div class="space-y-6">
+<!-- Input Group: Physician ID -->
+<div class="space-y-2">
+<label class="font-label text-[10px] font-bold uppercase tracking-widest text-outline pl-1">Email or Physician ID</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant text-xl group-focus-within:text-primary transition-colors" data-icon="id_card">id_card</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 text-sm font-semibold focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline-variant outline-none" placeholder="e.g. DR-44920" type="text">
+</div>
+</div>
+<!-- Input Group: Password -->
+<div class="space-y-2">
+<div class="flex justify-between items-center pl-1">
+<label class="font-label text-[10px] font-bold uppercase tracking-widest text-outline">Password</label>
+<a class="text-[10px] font-bold text-primary uppercase tracking-wider" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant text-xl group-focus-within:text-primary transition-colors" data-icon="lock">lock</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 text-sm font-semibold focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline-variant outline-none" placeholder="••••••••" type="password">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant text-xl" data-icon="visibility_off">visibility_off</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="liquid-gradient w-full py-4 rounded-xl flex items-center justify-center gap-3 text-on-primary font-bold shadow-lg shadow-primary/30 active:scale-95 transition-all">
+<span class="uppercase tracking-widest text-sm">Sign In</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Biometrics & Secondary Actions -->
+<div class="space-y-6 relative z-10">
+<div class="flex flex-col items-center gap-4">
+<span class="font-label text-[10px] font-bold uppercase tracking-widest text-outline">Sign in with Biometrics</span>
+<div class="flex gap-6">
+<button class="w-16 h-16 rounded-2xl glass-refraction flex items-center justify-center text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="faceid">face</span>
+</button>
+<button class="w-16 h-16 rounded-2xl glass-refraction flex items-center justify-center text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="fingerprint">fingerprint</span>
+</button>
+</div>
+</div>
+<button class="w-full border border-outline-variant/30 py-4 rounded-xl text-on-surface-variant font-bold text-xs uppercase tracking-widest hover:bg-surface-container transition-colors">
+                Create New Practitioner Account
+            </button>
+</div>
+<!-- Compliance Footer -->
+<footer class="mt-auto pt-10 flex flex-col items-center text-center space-y-4">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-tertiary text-sm font-variation-settings: 'FILL' 1;" data-icon="verified_user">verified_user</span>
+<span class="text-[10px] font-bold text-on-tertiary-fixed-variant uppercase tracking-wider">Secure HIPAA Compliant Environment</span>
+</div>
+<p class="text-[10px] text-outline font-medium max-w-[240px] leading-relaxed">
+                All information is protected and privacy reserved. Unauthorized access is strictly prohibited under medical regulations.
+            </p>
+</footer>
+</main>
+<!-- Background Decoration Image -->
+<div class="fixed bottom-0 right-0 -z-10 opacity-10">
+<img class="w-48 h-auto" data-alt="microscopic close up of medical grade blue lens with light refraction and soft white highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCol6XXic5rNBEsmzdmbYAQPbNjPseD3Iq7mm230ax_gQBhCD6KDDJ7rKh_xXUFRYj6hFfyApt6pMsf-pfA_EH1vYls6Q7THwUJHFsjINz0m2csx4OsfRUBKxDSQDbVxQYzf2OaBTy9bwVFPFL47WKVhwYYmiXDbMSIsS23zbpX2mASDIK-A5U517o3HzZU3XnYgB06PqHbcIbAhWQDzudcF-xO6mWbcjGtZ1RIytpTOuOYqKlKHP5DYcEsv3YaLr1CcICdYK29XwIi">
+</div>
+</body></html>

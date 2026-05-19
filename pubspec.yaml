@@ -1,0 +1,61 @@
+name: doctor_x_pharm
+description: "Doctor X Pharmacy - Clinical Pharmacy Management System"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Routing
+  go_router: ^14.6.3
+
+  # HTTP & Networking
+  dio: ^5.7.0
+
+  # Local Storage
+  shared_preferences: ^2.3.3
+
+  # Serialization
+  freezed_annotation: ^3.0.0
+  json_annotation: ^4.9.0
+
+  # UI Components
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  flutter_svg: ^2.0.17
+  google_fonts: ^6.2.1
+  gap: ^3.0.1
+  flutter_animate: ^4.5.2
+
+  # Notifications
+  flutter_local_notifications: ^18.0.1
+
+  # Utils
+  intl: ^0.19.0
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.14
+  freezed: ^3.0.0
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.6.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
